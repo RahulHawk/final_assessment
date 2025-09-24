@@ -1,0 +1,35 @@
+<%- include('../partials/admin-header') %>
+
+<h2><%= title %></h2>
+<form action="/products/update/<%= product._id %>" method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="title" class="form-label">Product Title</label>
+        <input type="text" class="form-control" id="title" name="title" value="<%= product.title %>" required>
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="4" required><%= product.description %></textarea>
+    </div>
+    <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select class="form-select" id="category" name="category" required>
+            <% categories.forEach(cat => { %>
+                <option value="<%= cat._id %>" <%= (product.category && product.category.toString() === cat._id.toString()) ? 'selected' : '' %>>
+                    <%= cat.name %>
+                </option>
+            <% }); %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="image" class="form-label">New Product Image (Optional)</label>
+        <input type="file" class="form-control" id="image" name="image">
+        <div class="mt-2">
+            <small>Current Image:</small><br>
+            <img src="/uploads/<%= product.image %>" width="100" alt="Current Image">
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Product</button>
+    <a href="/admin/products" class="btn btn-secondary">Cancel</a>
+</form>
+
+<%- include('../partials/admin-footer') %>

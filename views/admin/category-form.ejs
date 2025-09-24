@@ -1,0 +1,13 @@
+<%- include('../partials/admin-header') %>
+
+<h2><%= title %></h2>
+<form action="/products/category/update/<%= category._id %>" method="POST">
+    <div class="mb-3">
+        <label for="name" class="form-label">Category Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="<%= category.name %>" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Category</button>
+    <a href="/products/admin/category" class="btn btn-secondary">Cancel</a>
+</form>
+
+<%- include('../partials/admin-footer') %>
